@@ -1,0 +1,76 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+:root {
+  --light-bronze: #cb997eff;
+  --desert-sand: #ddbea9ff;
+  --powder-petal: #ffe8d6ff;
+  --ash-grey: #b7b7a4ff;
+  --dry-sage: #a5a58dff;
+  --dusty-olive: #6b705cff;
+}
+
+.hero-wrapper {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--powder-petal);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+/* The "Liquid Glass" Blobs */
+.liquid-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  filter: blur(80px);
+  opacity: 0.6;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--light-bronze);
+  width: 400px;
+  height: 400px;
+  animation: float 20s infinite alternate;
+}
+
+.blob-1 { top: -10%; left: -10%; background: var(--light-bronze); }
+.blob-2 { bottom: -10%; right: 10%; background: var(--dry-sage); width: 500px; height: 500px; animation-delay: -5s; }
+.blob-3 { top: 20%; right: -5%; background: var(--desert-sand); animation-duration: 15s; }
+
+@keyframes float {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(100px, 50px) rotate(120deg); }
+}
+
+/* Glass Card Effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1.5rem;
+  padding: 3rem;
+  z-index: 1;
+}
+
+.text-olive { color: var(--dusty-olive); }
+.btn-bronze { background-color: var(--light-bronze); color: white; border: none; }
+.btn-bronze:hover { background-color: var(--dusty-olive); color: white; }
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
